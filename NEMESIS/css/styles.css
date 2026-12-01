@@ -1,44 +1,41 @@
-/* Reset básico de márgenes */
+/* Reset básico */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-
-/* Estilos generales del cuerpo */
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: #2e0854;
     color: white;
 }
 
-
 a {
     color: white;
 }
 
-
-/* Hover efecto */
-a:hover {
+a:hover,
+a:focus {
     color: hotpink;
 }
-a:focus {
+
+a:focus,
+button:focus,
+input:focus,
+select:focus {
     outline: 2px solid hotpink;
     outline-offset: 2px;
 }
-
 
 ul,
 ol {
     margin: 10px 0 10px 30px;
 }
 
-
 section {
     padding: 40px 20px;
 }
-
 
 h2 {
     color: hotpink;
@@ -46,11 +43,15 @@ h2 {
     margin-bottom: 20px;
 }
 
+.hidden {
+    display: none !important;
+}
 
-/* Estilos de la cabecera y menú */
+/* Cabecera y navegación */
 header {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
     gap: 10px;
     padding: 15px;
@@ -58,32 +59,80 @@ header {
     border-bottom: 4px solid red;
 }
 
-
 header h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: red;
     font-size: 28px;
 }
 
+.hamburger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid hotpink;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
 
 nav {
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     gap: 8px;
+    width: 100%;
 }
 
+nav.is-open {
+    display: flex;
+}
 
 nav a {
     text-decoration: none;
 }
 
-
-/* Intro */
+/* Introducción */
 .intro {
     text-align: center;
     padding: 80px 20px;
 }
 
+.primary-button,
+.secondary-button,
+.edit-button,
+.delete-button {
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button {
+    display: inline-block;
+    margin-top: 20px;
+    border: 2px solid hotpink;
+    background: hotpink;
+    color: #2e0854;
+    text-decoration: none;
+}
+
+.secondary-button {
+    border: 2px solid hotpink;
+    background: transparent;
+    color: white;
+}
+
+.secondary-button:disabled {
+    border-color: #777;
+    color: #aaa;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
 
 /* Tarjetas de deportes */
 .card-container {
@@ -91,7 +140,6 @@ nav a {
     flex-direction: column;
     gap: 20px;
 }
-
 
 .card {
     background-color: #4b0f82;
@@ -101,35 +149,91 @@ nav a {
     text-align: center;
 }
 
-
-/* Hover efecto de cartas */
 .card:hover {
     background-color: red;
 }
-
 
 .card .material-symbols-outlined {
     font-size: 50px;
     color: hotpink;
 }
 
-
 .card:hover .material-symbols-outlined {
     color: white;
 }
 
+/* CRUD y tabla */
+.crud-wrapper {
+    display: grid;
+    gap: 20px;
+}
 
-/* Tabla de cuotas */
+.event-form,
+.table-wrapper {
+    border: 2px solid red;
+    border-radius: 10px;
+    background: #4b0f82;
+    padding: 20px;
+}
+
+.event-form h3,
+.table-header-actions h3 {
+    color: hotpink;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    border: 2px solid #d88ac8;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+.odds-inputs-row,
+.form-buttons,
+.table-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.odds-inputs-row {
+    flex-wrap: wrap;
+}
+
+.odds-inputs-row .form-group {
+    flex: 1 1 120px;
+}
+
+.form-buttons,
+.table-header-actions {
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.table-wrapper {
+    min-width: 0;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
 }
 
-
 caption {
     margin-bottom: 10px;
 }
-
 
 th {
     background-color: red;
@@ -137,24 +241,47 @@ th {
     padding: 10px;
 }
 
-
 td {
     padding: 10px;
     text-align: center;
 }
 
-
 tr {
     border-bottom: 2px solid hotpink;
 }
 
-
 tr:nth-child(even) {
-    background-color: #4b0f82;
+    background-color: #3f0b70;
 }
 
+.odd-badge {
+    display: inline-block;
+    min-width: 48px;
+    border-radius: 999px;
+    background: hotpink;
+    color: #2e0854;
+    padding: 5px 8px;
+    font-weight: bold;
+}
 
-/* Galeria */
+.action-cells {
+    white-space: nowrap;
+}
+
+.edit-button {
+    border: 2px solid white;
+    background: #2e0854;
+    color: white;
+    margin-right: 5px;
+}
+
+.delete-button {
+    border: 2px solid white;
+    background: red;
+    color: white;
+}
+
+/* Galería */
 .gallery-card-container {
     display: flex;
     flex-direction: row;
@@ -163,14 +290,12 @@ tr:nth-child(even) {
     flex-wrap: wrap;
 }
 
-
 .gallery-card {
     border: 2px solid red;
     border-radius: 10px;
     width: 100%;
     text-align: center;
 }
-
 
 .gallery-card-image-container {
     width: 100%;
@@ -179,7 +304,6 @@ tr:nth-child(even) {
     border-radius: 8px 8px 0 0;
 }
 
-
 .gallery-card-image-container img {
     width: 100%;
     height: 100%;
@@ -187,24 +311,20 @@ tr:nth-child(even) {
     object-position: 50% 50%;
 }
 
-
 .gallery-card-image-container img:hover {
     transform: scale(1.2);
 }
-
 
 .gallery-card p {
     padding: 8px;
 }
 
-
-/* Contenedor de juego */
+/* Juego responsable */
 .responsible-container {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
-
 
 aside {
     border: 2px dashed hotpink;
@@ -212,8 +332,7 @@ aside {
     text-align: center;
 }
 
-
-/* Footer para movil */
+/* Footer */
 footer {
     display: flex;
     flex-direction: column;
@@ -225,7 +344,6 @@ footer {
     text-align: center;
 }
 
-
 footer ul {
     display: flex;
     flex-direction: column;
@@ -233,57 +351,57 @@ footer ul {
     margin: 0;
 }
 
-
-/* Adaptación responsive para pantallas medianas (tablets) */
 @media screen and (min-width: 768px) {
     header {
-        flex-direction: row;
-        justify-content: space-between;
+        flex-wrap: wrap;
     }
 
+    .hamburger-button {
+        display: none;
+    }
 
-    nav {
+    nav,
+    nav.is-open {
+        display: flex;
         flex-direction: row;
+        width: auto;
         gap: 15px;
     }
-
 
     .card-container {
         flex-direction: row;
         flex-wrap: wrap;
     }
 
-
     .card {
         width: calc((100% - 20px) / 2);
     }
 
+    .crud-wrapper {
+        grid-template-columns: minmax(260px, 0.8fr) minmax(0, 2fr);
+        align-items: start;
+    }
 
     .gallery-card {
         width: calc((100% - 10px) / 2);
     }
 
-
     .responsible-container {
         flex-direction: row;
     }
 
-
-    article {
+    .responsible-container article {
         flex: 2;
     }
-
 
     aside {
         flex: 1;
     }
 
-
     footer {
         flex-direction: row;
         justify-content: space-between;
     }
-
 
     footer ul {
         flex-direction: row;
@@ -291,23 +409,18 @@ footer ul {
     }
 }
 
-
-/* Adaptación responsive para pantallas grandes (desktop) */
 @media screen and (min-width: 992px) {
     section {
         padding: 80px 100px;
     }
 
-
     .intro {
         padding: 150px 100px;
     }
 
-
     .card {
         width: calc((100% - 3 * 20px) / 4);
     }
-
 
     .gallery-card {
         width: calc((100% - 4 * 10px) / 5);
