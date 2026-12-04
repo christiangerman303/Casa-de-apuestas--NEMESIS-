@@ -241,3 +241,195 @@ function registerEventListeners() {
 }
 
 document.addEventListener("DOMContentLoaded", initializeApp);
+
+
+/* ================================================= */
+/* EJERCICIOS DE REPASO PARA EL EXAMEN */
+/* ================================================= */
+
+
+/* ================================================ */
+/* EJERCICIO 1 - CAMBIAR COLORES */
+/* ================================================ */
+
+/*
+document.addEventListener("DOMContentLoaded", () => {
+
+    const cajaColor = document.getElementById("cajaColor");
+
+    document.getElementById("btnVerde").addEventListener("click", () => {
+        cajaColor.style.backgroundColor = "green";
+    });
+
+    document.getElementById("btnAzul").addEventListener("click", () => {
+        cajaColor.style.backgroundColor = "blue";
+    });
+
+    document.getElementById("btnRojo").addEventListener("click", () => {
+        cajaColor.style.backgroundColor = "red";
+    });
+
+});
+*/
+
+
+/* ================================================ */
+/* EJERCICIO 2 - SISTEMA DE LIKES */
+/* ================================================ */
+
+/*
+document.addEventListener("DOMContentLoaded", () => {
+
+    const frases = [
+        { texto: "El deporte es salud", likes: 0 },
+        { texto: "Nunca dejes de intentarlo", likes: 0 },
+        { texto: "Lo importante es participar", likes: 0 }
+    ];
+
+    const listaFrases = document.getElementById("listaFrases");
+
+    function mostrarFrases() {
+        listaFrases.innerHTML = "";
+
+        frases.forEach((frase, indice) => {
+
+            const tarjeta = document.createElement("div");
+            tarjeta.classList.add("frase-card");
+
+            const texto = document.createElement("p");
+            texto.textContent = frase.texto;
+
+            const contador = document.createElement("p");
+            contador.textContent = "Likes: " + frase.likes;
+
+            const botonLike = document.createElement("button");
+            botonLike.textContent = "Me gusta";
+            botonLike.classList.add("like-button");
+
+            const botonDislike = document.createElement("button");
+            botonDislike.textContent = "No me gusta";
+            botonDislike.classList.add("dislike-button");
+
+            botonLike.addEventListener("click", () => {
+                frases[indice].likes++;
+                mostrarFrases();
+            });
+
+            botonDislike.addEventListener("click", () => {
+                if (frases[indice].likes > 0) {
+                    frases[indice].likes--;
+                }
+                mostrarFrases();
+            });
+
+            tarjeta.appendChild(texto);
+            tarjeta.appendChild(contador);
+            tarjeta.appendChild(botonLike);
+            tarjeta.appendChild(botonDislike);
+
+            listaFrases.appendChild(tarjeta);
+        });
+    }
+
+    mostrarFrases();
+
+});
+*/
+
+
+/* ================================================ */
+/* EJERCICIO 3 - ALTERNAR COLORES */
+/* ================================================ */
+
+/*
+document.addEventListener("DOMContentLoaded", () => {
+
+    const cajaAlternar = document.getElementById("cajaAlternar");
+    const seccionAlternar = document.getElementById("seccionAlternar");
+    const btnAlternar = document.getElementById("btnAlternar");
+
+    let colorVerde = true;
+
+    btnAlternar.addEventListener("click", () => {
+
+        if (colorVerde) {
+            cajaAlternar.style.backgroundColor = "blue";
+            seccionAlternar.style.backgroundColor = "red";
+            colorVerde = false;
+        } else {
+            cajaAlternar.style.backgroundColor = "green";
+            seccionAlternar.style.backgroundColor = "#4b0f82";
+            colorVerde = true;
+        }
+
+    });
+
+});
+*/
+
+
+/* ================================================ */
+/* EJERCICIO 4 - GESTIÓN DE EQUIPOS */
+/* ================================================ */
+
+/*
+document.addEventListener("DOMContentLoaded", () => {
+
+    let equipos = [];
+
+    const formEquipo = document.getElementById("formEquipo");
+    const nombreEquipo = document.getElementById("nombreEquipo");
+    const deporteEquipo = document.getElementById("deporteEquipo");
+    const listaEquipos = document.getElementById("listaEquipos");
+
+    function mostrarEquipos() {
+
+        listaEquipos.innerHTML = "";
+
+        equipos.forEach((equipo) => {
+
+            const tarjeta = document.createElement("div");
+            tarjeta.classList.add("equipo-card");
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = equipo.nombre;
+
+            const deporte = document.createElement("p");
+            deporte.textContent = "Deporte: " + equipo.deporte;
+
+            tarjeta.appendChild(nombre);
+            tarjeta.appendChild(deporte);
+
+            listaEquipos.appendChild(tarjeta);
+        });
+
+    }
+
+    formEquipo.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const nombre = nombreEquipo.value.trim();
+        const deporte = deporteEquipo.value.trim();
+
+        if (nombre === "" || deporte === "") {
+            alert("Rellena todos los campos");
+            return;
+        }
+
+        const nuevoEquipo = {
+            nombre: nombre,
+            deporte: deporte
+        };
+
+        equipos.push(nuevoEquipo);
+
+        mostrarEquipos();
+
+        formEquipo.reset();
+
+    });
+
+});
+*/
+
