@@ -243,193 +243,126 @@ function registerEventListeners() {
 document.addEventListener("DOMContentLoaded", initializeApp);
 
 
-/* ================================================= */
-/* EJERCICIOS DE REPASO PARA EL EXAMEN */
-/* ================================================= */
-
-
-/* ================================================ */
-/* EJERCICIO 1 - CAMBIAR COLORES */
-/* ================================================ */
+/* =============================================== */
+/* EJERCICIO 1 - CAMBIAR LOS COLORES */
+/* =============================================== */
 
 /*
 document.addEventListener("DOMContentLoaded", () => {
 
-    const cajaColor = document.getElementById("cajaColor");
-
-    document.getElementById("btnVerde").addEventListener("click", () => {
-        cajaColor.style.backgroundColor = "green";
-    });
-
-    document.getElementById("btnAzul").addEventListener("click", () => {
-        cajaColor.style.backgroundColor = "blue";
-    });
-
-    document.getElementById("btnRojo").addEventListener("click", () => {
-        cajaColor.style.backgroundColor = "red";
-    });
-
-});
-*/
-
-
-/* ================================================ */
-/* EJERCICIO 2 - SISTEMA DE LIKES */
-/* ================================================ */
-
-/*
-document.addEventListener("DOMContentLoaded", () => {
-
-    const frases = [
-        { texto: "El deporte es salud", likes: 0 },
-        { texto: "Nunca dejes de intentarlo", likes: 0 },
-        { texto: "Lo importante es participar", likes: 0 }
+    const cajas = [
+        {
+            id: "cajaRoja",
+            color: "red"
+        },
+        {
+            id: "cajaAzul",
+            color: "blue"
+        },
+        {
+            id: "cajaVerde",
+            color: "green"
+        }
     ];
 
-    const listaFrases = document.getElementById("listaFrases");
+    cajas.forEach((caja, indice) => {
 
-    function mostrarFrases() {
-        listaFrases.innerHTML = "";
+        const elemento = document.getElementById(caja.id);
 
-        frases.forEach((frase, indice) => {
+        elemento.addEventListener("click", () => {
 
-            const tarjeta = document.createElement("div");
-            tarjeta.classList.add("frase-card");
+            if (elemento.style.backgroundColor === caja.color) {
 
-            const texto = document.createElement("p");
-            texto.textContent = frase.texto;
+                elemento.style.backgroundColor = "#555";
 
-            const contador = document.createElement("p");
-            contador.textContent = "Likes: " + frase.likes;
+            } else {
 
-            const botonLike = document.createElement("button");
-            botonLike.textContent = "Me gusta";
-            botonLike.classList.add("like-button");
+                elemento.style.backgroundColor = caja.color;
 
-            const botonDislike = document.createElement("button");
-            botonDislike.textContent = "No me gusta";
-            botonDislike.classList.add("dislike-button");
+            }
 
-            botonLike.addEventListener("click", () => {
-                frases[indice].likes++;
-                mostrarFrases();
-            });
+            console.log("Se hizo clic en la caja " + (indice + 1));
 
-            botonDislike.addEventListener("click", () => {
-                if (frases[indice].likes > 0) {
-                    frases[indice].likes--;
-                }
-                mostrarFrases();
-            });
-
-            tarjeta.appendChild(texto);
-            tarjeta.appendChild(contador);
-            tarjeta.appendChild(botonLike);
-            tarjeta.appendChild(botonDislike);
-
-            listaFrases.appendChild(tarjeta);
         });
-    }
-
-    mostrarFrases();
-
-});
-*/
-
-
-/* ================================================ */
-/* EJERCICIO 3 - ALTERNAR COLORES */
-/* ================================================ */
-
-/*
-document.addEventListener("DOMContentLoaded", () => {
-
-    const cajaAlternar = document.getElementById("cajaAlternar");
-    const seccionAlternar = document.getElementById("seccionAlternar");
-    const btnAlternar = document.getElementById("btnAlternar");
-
-    let colorVerde = true;
-
-    btnAlternar.addEventListener("click", () => {
-
-        if (colorVerde) {
-            cajaAlternar.style.backgroundColor = "blue";
-            seccionAlternar.style.backgroundColor = "red";
-            colorVerde = false;
-        } else {
-            cajaAlternar.style.backgroundColor = "green";
-            seccionAlternar.style.backgroundColor = "#4b0f82";
-            colorVerde = true;
-        }
 
     });
 
 });
 */
 
-
-/* ================================================ */
-/* EJERCICIO 4 - GESTIÓN DE EQUIPOS */
-/* ================================================ */
+/* =============================================== */
+/* EJERCICIO 2 - ARRAY Y GESTION DE PELICULAS */
+/* =============================================== */
 
 /*
 document.addEventListener("DOMContentLoaded", () => {
 
-    let equipos = [];
+    let peliculas = [
+        { title: "Jurassic Park", year: 1993 },
+        { title: "Titanic", year: 1997 },
+        { title: "Gladiator", year: 2000 },
+        { title: "Avatar", year: 2009 }
+    ];
 
-    const formEquipo = document.getElementById("formEquipo");
-    const nombreEquipo = document.getElementById("nombreEquipo");
-    const deporteEquipo = document.getElementById("deporteEquipo");
-    const listaEquipos = document.getElementById("listaEquipos");
+    const listaPeliculas = document.getElementById("listaPeliculas");
 
-    function mostrarEquipos() {
+    function mostrarPeliculas() {
 
-        listaEquipos.innerHTML = "";
+        listaPeliculas.innerHTML = "";
 
-        equipos.forEach((equipo) => {
+        peliculas.forEach((pelicula, indice) => {
 
-            const tarjeta = document.createElement("div");
-            tarjeta.classList.add("equipo-card");
+            const tarjeta = document.createElement("article");
+            tarjeta.classList.add("pelicula-card");
 
-            const nombre = document.createElement("h3");
-            nombre.textContent = equipo.nombre;
+            const titulo = document.createElement("h3");
+            titulo.textContent = pelicula.title;
 
-            const deporte = document.createElement("p");
-            deporte.textContent = "Deporte: " + equipo.deporte;
+            const anio = document.createElement("p");
+            anio.textContent = "(" + pelicula.year + ")";
 
-            tarjeta.appendChild(nombre);
-            tarjeta.appendChild(deporte);
+            const botonEliminar = document.createElement("button");
+            botonEliminar.textContent = "Eliminar";
 
-            listaEquipos.appendChild(tarjeta);
+            botonEliminar.addEventListener("click", () => {
+
+                console.log(
+                    "Se eliminó " + peliculas[indice].title +
+                    " (índice " + indice + ")"
+                );
+
+                peliculas.splice(indice, 1);
+
+                mostrarPeliculas();
+
+            });
+
+            const botonInfo = document.createElement("button");
+            botonInfo.textContent = "Mostrar Info en Consola";
+
+            botonInfo.addEventListener("click", () => {
+
+                console.log(
+                    "La película se llama " +
+                    pelicula.title +
+                    " y es del año " +
+                    pelicula.year
+                );
+
+            });
+
+            tarjeta.appendChild(titulo);
+            tarjeta.appendChild(anio);
+            tarjeta.appendChild(botonEliminar);
+            tarjeta.appendChild(botonInfo);
+
+            listaPeliculas.appendChild(tarjeta);
+
         });
 
     }
 
-    formEquipo.addEventListener("submit", (event) => {
-
-        event.preventDefault();
-
-        const nombre = nombreEquipo.value.trim();
-        const deporte = deporteEquipo.value.trim();
-
-        if (nombre === "" || deporte === "") {
-            alert("Rellena todos los campos");
-            return;
-        }
-
-        const nuevoEquipo = {
-            nombre: nombre,
-            deporte: deporte
-        };
-
-        equipos.push(nuevoEquipo);
-
-        mostrarEquipos();
-
-        formEquipo.reset();
-
-    });
+    mostrarPeliculas();
 
 });
 */
-

@@ -427,161 +427,214 @@ footer ul {
     }
 }
 
-/* ================================================= */
-/* EJERCICIOS DE REPASO PARA EL EXAMEN */
-/* ================================================= */
-
-
-/* ================================================ */
-/* EJERCICIO 1 - CAMBIAR COLORES */
-/* ================================================ */
+/* =============================================== */
+/* EJERCICIO 1 - CAJAS RESPONSIVE Y COLORES */
+/* =============================================== */
 
 /*
-.ejercicio {
-    padding: 20px;
-    margin: 20px;
-    border: 2px solid hotpink;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.caja-color {
+#ejercicio1 {
+    margin: 32px;
+    padding: 25px;
     background-color: white;
-    color: #2e0854;
-    padding: 30px;
-    margin: 20px auto;
-    border-radius: 10px;
-    max-width: 300px;
+    color: black;
 }
 
-#btnVerde {
-    background-color: green;
-    color: white;
-    padding: 10px;
-    cursor: pointer;
+#ejercicio1 h2 {
+    text-align: center;
+    color: black;
+    margin-bottom: 20px;
 }
 
-#btnAzul {
-    background-color: blue;
-    color: white;
-    padding: 10px;
-    cursor: pointer;
-}
-
-#btnRojo {
-    background-color: red;
-    color: white;
-    padding: 10px;
-    cursor: pointer;
-}
-*/
-
-
-/* ================================================ */
-/* EJERCICIO 2 - SISTEMA DE LIKES */
-/* ================================================ */
-
-/*
-#listaFrases {
+.tareas-container {
     display: flex;
-    flex-direction: column;
+    gap: 20px;
+    margin: 0 32px;
+}
+
+.tarea-caja {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    background-color: lightblue;
+    color: black;
+}
+
+.tarea-caja h3 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.tarea-caja ul,
+.tarea-caja ol {
+    padding-left: 20px;
+}
+
+.subtitulo-colores {
+    text-align: center;
+    margin-top: 30px;
+    color: black;
+}
+
+.colores-container {
+    display: flex;
+    justify-content: center;
     gap: 15px;
+    margin: 20px;
 }
 
-.frase-card {
-    background-color: #4b0f82;
-    border: 2px solid hotpink;
+.caja-interactiva {
+    width: 75px;
+    height: 75px;
+    padding: 15px 5px;
     border-radius: 10px;
-    padding: 15px;
+    background-color: #555;
+    color: white;
     text-align: center;
-}
-
-.frase-card button {
-    margin: 10px;
-    padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
     cursor: pointer;
 }
 
-.like-button {
-    background-color: green;
-    color: white;
-}
-
-.dislike-button {
-    background-color: red;
-    color: white;
+.mensaje-colores {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+    color: black;
 }
 */
 
 
-/* ================================================ */
-/* EJERCICIO 3 - ALTERNAR COLORES */
-/* ================================================ */
+/* =============================================== */
+/* EJERCICIO 2 - CAJAS, IMAGEN Y PELICULAS */
+/* =============================================== */
 
 /*
-#seccionAlternar {
-    background-color: #4b0f82;
-    transition: background-color 0.3s;
+#ejercicio2 {
+    margin: 32px;
+    padding: 25px;
+    background-color: white;
+    color: black;
 }
 
-#cajaAlternar {
-    background-color: green;
-    color: white;
-    padding: 30px;
-    margin: 20px auto;
-    max-width: 300px;
+#ejercicio2 h2 {
     text-align: center;
+    color: black;
+}
+
+.contenido-ejercicio2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 0 32px;
+}
+
+.caja-ejercicio2 {
+    background-color: lightblue;
+    padding: 20px;
     border-radius: 10px;
+    color: black;
 }
 
-#btnAlternar {
-    padding: 10px 15px;
-    background-color: hotpink;
-    color: #2e0854;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+.caja-ejercicio2 h3 {
+    margin-bottom: 8px;
 }
-*/
 
+.imagen-ejercicio2 img {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
 
-/* ================================================ */
-/* EJERCICIO 4 - GESTIÓN DE EQUIPOS */
-/* ================================================ */
+.titulo-peliculas {
+    text-align: center;
+    margin: 30px 0 10px;
+    color: black;
+}
 
-/*
-#formEquipo {
+.instrucciones-peliculas {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#listaPeliculas {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 400px;
-    margin: 20px auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
 }
 
-#formEquipo input {
-    padding: 10px;
-    border: 2px solid hotpink;
-    border-radius: 5px;
+.pelicula-card {
+    flex: 1 1 220px;
+    max-width: 300px;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #13b9ad;
+    color: black;
+    text-align: center;
 }
 
-#formEquipo button {
-    padding: 10px;
-    background-color: hotpink;
-    color: #2e0854;
-    border: none;
-    border-radius: 5px;
+.pelicula-card h3 {
+    margin-bottom: 8px;
+}
+
+.pelicula-card p {
+    margin-bottom: 10px;
+}
+
+.pelicula-card button {
+    margin: 5px;
+    padding: 5px 10px;
     cursor: pointer;
 }
+*/
 
-.equipo-card {
-    background-color: #4b0f82;
-    border: 2px solid red;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 10px auto;
-    max-width: 400px;
-    text-align: center;
+
+/* =============================================== */
+/* RESPONSIVE - TABLET */
+/* =============================================== */
+
+/*
+@media screen and (min-width: 768px) and (max-width: 991px) {
+
+    #ejercicio1 .tarea-caja {
+        background-color: #d66b75;
+    }
+
+    .contenido-ejercicio2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .imagen-ejercicio2 {
+        grid-column: 1 / -1;
+    }
+
+}
+*/
+
+
+/* =============================================== */
+/* RESPONSIVE - MOVIL */
+/* =============================================== */
+
+/*
+@media screen and (max-width: 767px) {
+
+    #ejercicio1 .tarea-caja {
+        background-color: #43bd68;
+    }
+
+    .contenido-ejercicio2 {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen-ejercicio2 {
+        grid-column: auto;
+    }
+
+    .imagen-ejercicio2 img {
+        height: 200px;
+    }
+
 }
 */
